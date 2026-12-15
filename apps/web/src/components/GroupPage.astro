@@ -1,0 +1,169 @@
+---
+import Badge from '@santi020k/lumen-astro/components/Badge'
+import Breadcrumb from '@santi020k/lumen-astro/components/Breadcrumb'
+import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
+import Card from '@santi020k/lumen-astro/components/Card'
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import Image from '@santi020k/lumen-astro/components/Image'
+
+import type { GroupSlug, Locale } from '../content'
+import { copy, getGroup, groups, pagePath } from '../content'
+import { groupImageUrl } from '../lib/group-image'
+
+import GroupCard from './GroupCard.astro'
+import JoinNote from './JoinNote.astro'
+
+interface Props {
+  locale: Locale
+  slug: GroupSlug
+}
+
+const { locale, slug } = Astro.props
+const group = getGroup(slug)
+const image = await groupImageUrl(group, 'hero')
+const t = copy[locale]
+const g = group[locale]
+const related = groups.filter(item => item.slug !== slug).slice(0, 3)
+---
+
+<main
+  id="main-content"
+  tabindex="-1"
+  class="shell group-page"
+>
+  <Breadcrumb
+    class="breadcrumbs"
+    aria-label={locale === 'es' ? 'Ruta de navegación' : 'Breadcrumb'}
+    items={[
+      { href: pagePath(locale, 'home'), label: t.home },
+      { label: group.name }
+    ]}
+  />
+  <section class="group-hero" aria-labelledby="group-title">
+    <div>
+      <p class="eyebrow">
+        <Icon name={group.icon} />
+        El Culto · {group.name}
+      </p>
+      <h1 id="group-title" class="multiline">
+        {g.headline}
+      </h1>
+      <p class="lead">{g.description}</p>
+      <div class="tag-row">
+        {g.tags.map(tag => (
+          <Badge variant="outline">{tag}</Badge>
+        ))}
+      </div>
+    </div>
+    <div class="group-poster">
+      <div class="poster-top">
+        <span>EL CULTO / {group.name.toUpperCase()}</span>
+        <Icon name={group.icon} />
+      </div>
+      <Image
+        src={image}
+        alt={g.avatarAlt}
+        width={480}
+        height={480}
+        fetchpriority="high"
+        loading="eager"
+      />
+      <div class="poster-bottom">
+        <span>{group.private ? t.private : t.permanent}</span>
+        <span>MEDELLÍN · CO</span>
+      </div>
+    </div>
+  </section>
+  <section class="section group-activities" aria-labelledby="activities-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">{t.how}</p>
+        <h2 id="activities-title">{t.what}</h2>
+      </div>
+      <p>{g.kicker}</p>
+    </div>
+    <div class="activity-grid">
+      {g.activities.map(([title, text], index) => (
+        <Card as="article" class="activity-card" variant="unstyled">
+          <span class="index-label">0{index + 1}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </Card>
+      ))}
+    </div>
+    <p class="group-note">
+      <Icon name={group.private ? 'lock-keyhole' : 'messages-square'} />
+      {g.note}
+    </p>
+  </section>
+  {slug === 'tech' && (
+    <section class="tech-roadmap" aria-labelledby="roadmap-title">
+      <div>
+        <Badge variant="outline">{t.techLabel}</Badge>
+        <h2 id="roadmap-title" class="multiline">
+          {t.planTitle}
+        </h2>
+        <p>{t.techNote}</p>
+      </div>
+      <ol>
+        {t.planSteps.map(([title, text], index) => (
+          <li>
+            <span class="index-label">0{index + 1}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+            <Icon name="arrow-up-right" />
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+  {slug === 'consejo' && (
+    <section class="council-gallery" aria-labelledby="sticker-title">
+      <div>
+        <p class="eyebrow">{t.private}</p>
+        <h2 id="sticker-title">{t.council}</h2>
+        <p>{t.councilCopy}</p>
+        <ButtonLink href={`${pagePath(locale, 'home')}#stickers-el-consejo`} variant="secondary" showArrow>
+          {t.councilStickers}
+        </ButtonLink>
+      </div>
+      <figure>
+        <div class="sticker-pair">
+          <Image
+            src="/brand/stickers/devoto.webp"
+            alt={t.councilAlt[0]}
+            width={512}
+            height={512}
+            loading="lazy"
+          />
+          <Image
+            src="/brand/stickers/diablito.webp"
+            alt={t.councilAlt[1]}
+            width={512}
+            height={512}
+            loading="lazy"
+          />
+        </div>
+        <figcaption>{t.councilCaption}</figcaption>
+      </figure>
+    </section>
+  )}
+  {!group.private && <JoinNote {locale} general={slug === 'general'} />}
+  <section class="section related-groups" aria-labelledby="related-title">
+    <div class="section-heading">
+      <h2 id="related-title">{t.next}</h2>
+      <ButtonLink
+        href={`${pagePath(locale, 'home')}#grupos`}
+        variant="inline"
+        showArrow
+      >
+        {t.back}
+      </ButtonLink>
+    </div>
+    <div class="related-grid">
+      {related.map(item => <GroupCard {locale} group={item} />)}
+    </div>
+  </section>
+</main>

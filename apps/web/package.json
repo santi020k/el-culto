@@ -1,0 +1,69 @@
+{
+  "name": "@the-cult/web",
+  "version": "3.0.1",
+  "private": true,
+  "description": "The bilingual Astro website for El Culto.",
+  "homepage": "https://cult.santi020k.com",
+  "bugs": {
+    "url": "https://github.com/santi020k/el-culto/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/santi020k/el-culto.git",
+    "directory": "apps/web"
+  },
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "author": {
+    "name": "Santiago Molina",
+    "url": "https://santi020k.com"
+  },
+  "type": "module",
+  "scripts": {
+    "audit:seo": "santi-og audit",
+    "prebuild": "pnpm run generate:brand && pnpm run generate:og",
+    "build": "astro build",
+    "postbuild": "santi-og audit && pnpm run check:privacy",
+    "check": "astro check",
+    "check:og": "santi-og check --config scripts/generate-og-images.mjs",
+    "check:privacy": "node scripts/check-public-privacy.mjs",
+    "deploy": "wrangler pages deploy dist --project-name=${CLOUDFLARE_PAGES_PROJECT_NAME:-the-cult}",
+    "deploy:preview": "wrangler pages deploy dist --project-name=${CLOUDFLARE_PAGES_PROJECT_NAME:-the-cult} --branch=${WORKERS_CI_BRANCH:-preview}",
+    "predev": "pnpm run generate:brand",
+    "dev": "astro dev",
+    "generate:brand": "node scripts/generate-brand-assets.mjs",
+    "generate:event-preview": "node scripts/generate-event-avatar-preview.mjs",
+    "generate:identity": "node scripts/generate-identity.mjs && node scripts/generate-brand-motion.mjs && node scripts/generate-campaign.mjs",
+    "generate:og": "santi-og generate --config scripts/generate-og-images.mjs",
+    "generate:og:force": "santi-og generate --config scripts/generate-og-images.mjs --force",
+    "generate:whatsapp": "node scripts/generate-whatsapp-avatars.mjs",
+    "lighthouse": "node scripts/run-lighthouse.ts",
+    "preview": "astro preview",
+    "test": "pnpm run test:unit && pnpm run test:e2e",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium webkit",
+    "test:unit": "vitest run"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@santi020k/lumen-astro": "6.1.0",
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/ts-plugin": "^1.11.1",
+    "@playwright/test": "^1.66.0",
+    "@santi020k/og": "1.2.2",
+    "chrome-launcher": "1.2.3",
+    "fflate": "^0.8.4",
+    "fontkit": "3.0.0",
+    "lighthouse": "13.8.0",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

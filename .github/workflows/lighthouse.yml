@@ -1,0 +1,29 @@
+name: Lighthouse
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - apps/web/**
+      - package.json
+      - pnpm-lock.yaml
+  schedule:
+    - cron: "0 15 * * 1"
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up pnpm workspace
+        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        with:
+          node-version-file: ".node-version"
+
+      - name: Build web
+        run: pnpm turbo run build --filter=@the-cult/web
+
+      - name: Lighthouse
+        run: pnpm run lighthouse

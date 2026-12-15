@@ -1,0 +1,198 @@
+{
+  "extends": ["@santi020k/pawl/biome", "@santi020k/pawl/biome/turbo"],
+  "files": {
+    "includes": ["**/CHANGELOG.md", "**/.agents", "!apps/web/public/og/manifest.json"]
+  },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "javascript": {
+    "globals": ["HTMLRewriter", "WebSocketPair"]
+  },
+  "linter": {
+    "rules": {
+      "complexity": {
+        "noBannedTypes": "error"
+      },
+      "correctness": {
+        "noConstantCondition": "error",
+        "noUnresolvedImports": "error",
+        "noUnusedImports": "error",
+        "noUnusedInstantiation": "error",
+        "useValidTypeof": "error"
+      },
+      "nursery": {
+        "noDynamicDelete": "warn",
+        "noExcessiveNestedBlocks": "warn",
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "noSelfImport": "error",
+        "noUnsafeReturn": "error",
+        "noUselessAssignment": "error",
+        "noUselessSpread": "warn",
+        "noUselessTypeAssertion": "error",
+        "noYamlEmptySequenceEntries": "error",
+        "useAwaitThenable": "error",
+        "useCatchErrorName": "warn",
+        "useConsistentHeadingLevel": "error",
+        "useFencedCodeLanguage": "error",
+        "useIncludes": "warn",
+        "useNullishCoalescing": {
+          "level": "warn",
+          "options": {
+            "ignorePrimitives": {
+              "string": true
+            }
+          }
+        },
+        "usePromiseRejectErrors": "error",
+        "useStringStartsEndsWith": "warn"
+      },
+      "performance": {
+        "noAwaitInLoops": "warn"
+      },
+      "style": {
+        "noNonNullAssertion": "error",
+        "noParameterAssign": "error",
+        "useConsistentTestIt": {
+          "level": "warn",
+          "options": {
+            "function": "test",
+            "withinDescribe": "test"
+          }
+        },
+        "useImportType": {
+          "level": "error",
+          "options": {
+            "style": "auto"
+          }
+        },
+        "useThrowNewError": "error"
+      },
+      "suspicious": {
+        "noConfusingVoidType": "error",
+        "noConstantBinaryExpressions": "error",
+        "noEmptyBlockStatements": "error",
+        "noExplicitAny": "error",
+        "noFallthroughSwitchClause": "error",
+        "noImportCycles": "error",
+        "noShadow": "error",
+        "noSkippedTests": "error",
+        "noTsIgnore": "error",
+        "useAwait": "warn",
+        "useIterableCallbackReturn": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["apps/web/**"],
+      "linter": {
+        "domains": {
+          "astro": "recommended"
+        },
+        "rules": {}
+      }
+    },
+    {
+      "includes": ["apps/web/**"],
+      "linter": {
+        "domains": {
+          "playwright": "recommended"
+        },
+        "rules": {}
+      }
+    },
+    {
+      "includes": ["**/*.vue", "**/*.svelte", "**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off"
+          },
+          "style": {
+            "useImportType": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["scripts/**", "**/scripts/**", "**/bin/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**", "!apps/web/src/**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noDuplicateTestHooks": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**", "!apps/web/src/**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useConsistentTestIt": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**", "!apps/web/src/**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "useExpect": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**", "!apps/web/src/**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveNestedTestSuites": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**", "!apps/web/src/**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noIdenticalTestTitle": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**", "!apps/web/tests/**/*.spec.ts"],
+      "linter": {
+        "domains": {
+          "playwright": "none"
+        }
+      }
+    }
+  ],
+  "html": {
+    "experimentalFullSupportEnabled": true
+  },
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    }
+  }
+}

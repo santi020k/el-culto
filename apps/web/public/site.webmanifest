@@ -1,0 +1,17 @@
+{
+  "name": "El Culto",
+  "short_name": "El Culto",
+  "description": "El Culto en Medellín. Más parches. Más parceros.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff0cc",
+  "theme_color": "#fff0cc",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

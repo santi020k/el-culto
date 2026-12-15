@@ -1,0 +1,109 @@
+---
+import '../styles/global.css'
+
+import SkipLink from '@santi020k/lumen-astro/components/SkipLink'
+import UIPrimitives from '@santi020k/lumen-astro/runtime'
+import MetadataHead from '@santi020k/og/astro/head'
+import { defineSite } from '@santi020k/og/site'
+
+import manifest from '../../public/og/manifest.json'
+import SiteFooter from '../components/SiteFooter.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import type { Locale, PageKey } from '../content'
+import { copy, pageMetadata, pagePath } from '../content'
+import { siteConfig } from '../site.config'
+
+interface Props {
+  locale: Locale
+  pageKey: PageKey
+  notFound?: boolean
+}
+
+const { locale, pageKey, notFound = false } = Astro.props
+const alternateLocale = locale === 'es' ? 'en' : 'es'
+const route = pagePath(locale, pageKey)
+const pathname = notFound ? '/404.html' : route
+const canonical = new URL(pathname, siteConfig.url).toString()
+
+const alternate = new URL(
+  pagePath(alternateLocale, pageKey),
+  siteConfig.url
+).toString()
+
+const metadata = pageMetadata(locale, pageKey)
+
+const manifestImage = Object.values(manifest.routes)
+  .find(entry => entry.pathname === route)?.images.find(candidate => candidate.primary)
+
+if (!manifestImage?.url) {
+  throw new Error(`Missing generated social image for ${route}. Run generate:og.`)
+}
+
+const image = new URL(manifestImage.url, siteConfig.url).toString()
+const site = defineSite({ siteName: siteConfig.name, siteUrl: siteConfig.url })
+
+const page = site.page({
+  alternateLocales: [locale === 'es' ? 'en_US' : 'es_CO'],
+  description: notFound ? copy[locale].notFoundCopy : metadata.description,
+  image: { alt: metadata.imageAlt, url: image },
+  locale: locale === 'es' ? 'es_CO' : 'en_US',
+  pathname,
+  robots: { index: !notFound, follow: true },
+  title: notFound ? '404 | El Culto' : metadata.title
+})
+
+const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
+---
+
+<!doctype html>
+<html lang={locale} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff0cc" />
+    <MetadataHead {page} site={site.options} />
+    {!notFound && (
+      <>
+        <link rel="alternate" hreflang={locale} href={canonical} />
+        <link rel="alternate" hreflang={alternateLocale} href={alternate} />
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={new URL(pagePath('es', pageKey), siteConfig.url).toString()}
+        />
+      </>
+    )}
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        logo: new URL('/apple-touch-icon.png', siteConfig.url).toString(),
+        name: siteConfig.name,
+        url: siteConfig.url
+      })}
+    />
+  </head>
+  <body>
+    <SkipLink href="#main-content" tabindex="0">
+      {copy[locale].skip}
+    </SkipLink>
+    <SiteHeader {locale} {pageKey} {notFound} />
+    <slot />
+    <SiteFooter {locale} />
+    {pageKey === 'events' && <UIPrimitives />}
+    {analyticsToken && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+      />
+    )}
+  </body>
+</html>

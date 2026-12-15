@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+      - "release/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+  CI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+
+jobs:
+  web:
+    name: Repository verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up pnpm workspace
+        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        with:
+          node-version-file: ".node-version"
+
+      - name: Select validation scope
+        id: scope
+        run: node apps/web/scripts/ci-scope.mjs
+
+      - name: Install Playwright browsers
+        if: steps.scope.outputs.mode == 'full'
+        run: pnpm --filter @the-cult/web exec playwright install --with-deps chromium webkit
+
+      - name: Validate pull request title
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | pnpm exec commitprompt validate --json
+
+      - name: Verify repository
+        uses: santi020k/quality@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        with:
+          version: v2.1.0
+          changed-only: "false"
+          report-level: warning
+          fail-level: warning
+          require-checks: "true"
+
+  impact-plan:
+    name: Quality v2 shadow plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install pinned Quality v2
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
+            https://raw.githubusercontent.com/santi020k/quality/b456ccc07a80cac227cc314be16c8309557ea8e6/install.sh \
+            --output "$RUNNER_TEMP/install-quality.sh"
+          QUALITY_INSTALL_DIR="$RUNNER_TEMP/quality-bin" sh "$RUNNER_TEMP/install-quality.sh" santi020k/quality v2.1.0
+          echo "$RUNNER_TEMP/quality-bin" >> "$GITHUB_PATH"
+      - name: Test the committed impact policy
+        run: node --test apps/web/scripts/quality-impact.node-test.mjs
+      - name: Record shadow plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == pull_request && "$HEAD_REF" != release/* && "$HEAD_REF" != changeset-release/* && -n "$BASE_SHA" ]]; then
+            quality impact plan --base "$BASE_SHA" --head HEAD --comparison merge-base --format json > "$RUNNER_TEMP/quality-impact-plan.json"
+          else
+            quality impact plan --full --format json > "$RUNNER_TEMP/quality-impact-plan.json"
+          fi
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: quality-impact-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/quality-impact-plan.json
+          if-no-files-found: error
+          retention-days: 7
+
+  gate:
+    name: Quality gate
+    if: always()
+    needs: [web, impact-plan]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require validation and planning
+        env:
+          WEB: ${{ needs.web.result }}
+          IMPACT: ${{ needs.impact-plan.result }}
+        run: |
+          for result in "$WEB" "$IMPACT"; do
+            [[ "$result" == success ]] || exit 1
+          done

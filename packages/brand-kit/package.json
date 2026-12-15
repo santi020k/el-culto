@@ -1,0 +1,44 @@
+{
+  "name": "@the-cult/brand-kit",
+  "version": "3.0.1",
+  "private": true,
+  "description": "El Culto brand assets and community copy.",
+  "homepage": "https://cult.santi020k.com",
+  "bugs": {
+    "url": "https://github.com/santi020k/el-culto/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/santi020k/el-culto.git",
+    "directory": "packages/brand-kit"
+  },
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "author": {
+    "name": "Santiago Molina",
+    "url": "https://santi020k.com"
+  },
+  "exports": {
+    "./README.md": "./README.md",
+    "./groups.md": "./groups.md",
+    "./avatar-preview.png": "./the-cult-avatar-preview.png",
+    "./artwork": "./artwork.mjs",
+    "./drawings/limbs": "./drawings/limbs.mjs",
+    "./avatars/*": "./avatars/*",
+    "./logo/*": "./logo/*",
+    "./mascots/*": "./mascots/*",
+    "./stickers/*": "./stickers/*",
+    "./launch/*": "./launch/*"
+  },
+  "files": [
+    "README.md",
+    "groups.md",
+    "the-cult-avatar-preview.png",
+    "artwork.mjs",
+    "drawings",
+    "avatars",
+    "logo",
+    "mascots",
+    "stickers",
+    "launch"
+  ]
+}

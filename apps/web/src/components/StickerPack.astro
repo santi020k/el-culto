@@ -1,0 +1,219 @@
+---
+import Button from '@santi020k/lumen-astro/components/Button'
+import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
+import Collapsible from '@santi020k/lumen-astro/components/Collapsible'
+import Dialog from '@santi020k/lumen-astro/components/Dialog'
+import DialogClose from '@santi020k/lumen-astro/components/DialogClose'
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import Image from '@santi020k/lumen-astro/components/Image'
+import Link from '@santi020k/lumen-astro/components/Link'
+
+import type { Locale } from '../content'
+import { copy, stickerSets } from '../content'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = copy[locale]
+const visibleCount = 8
+const apps = [
+  {
+    phone: 'iPhone',
+    store: 'App Store',
+    name: 'Sticker Maker Studio',
+    url: 'https://apps.apple.com/app/sticker-maker-studio/id1443326857',
+    action: t.packShare
+  },
+  {
+    phone: 'Android',
+    store: 'Google Play',
+    name: 'Sticker Maker',
+    url: 'https://play.google.com/store/apps/details?id=com.marsvard.stickermakerforwhatsapp',
+    action: t.packOpenWith
+  }
+]
+---
+
+<section class="sticker-pack shell" id="stickers" tabindex="-1" aria-labelledby="stickers-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Stickers · WhatsApp</p>
+      <h2 id="stickers-title">{t.stickerTitle}</h2>
+    </div>
+    <p>{t.stickerTip}</p>
+  </div>
+  <ol class="sticker-guide" id="sticker-guide" tabindex="-1" aria-label={t.packGuide}>
+    <li>
+      <h3>{t.packInstall}</h3>
+      {apps.map(app => (
+        <Link class="sticker-store" variant="inherit" href={app.url}>
+          <small>{app.phone} · {app.store}</small>
+          <span>{app.name} <Icon name="arrow-up-right" /></span>
+        </Link>
+      ))}
+    </li>
+    <li>
+      <h3>{t.packSave}</h3>
+      <p>{t.packFind}</p>
+      <div class="sticker-shortcuts">
+        {stickerSets.map(set => (
+          <Link variant="inherit" href={`#stickers-${set.id}`}>
+            {set.name} <Icon name="arrow-down" />
+          </Link>
+        ))}
+      </div>
+    </li>
+    <li>
+      <h3>{t.packOpen}</h3>
+      {apps.map(app => (
+        <p><strong>{app.phone}</strong> · {app.action} → {app.name}</p>
+      ))}
+      <p>{t.packConfirm}</p>
+    </li>
+  </ol>
+  {stickerSets.map(set => {
+    const file = `${set.id}.wastickers`
+    const poses = set.extra
+      ? [...set.poses.slice(set.extra.start), ...set.poses.slice(0, set.extra.start)]
+      : set.poses
+    const stickers = poses.map(pose => (
+      <a
+        class="sticker-thumb"
+        href={`/brand/stickers/${pose.id}.webp`}
+        download={`el-culto-${pose.id}.webp`}
+        aria-label={`${t.download} · ${set.name} · ${pose[locale]}`}
+        data-preview={`${t.preview} · ${set.name} · ${pose[locale]}`}
+        title={pose[locale]}
+      >
+        <Image src={`/brand/stickers/${pose.id}.webp`} alt="" width={512} height={512} radius="none" />
+      </a>
+    ))
+
+    return (
+      <section class="sticker-sheet" id={`stickers-${set.id}`} aria-labelledby={`title-${set.id}`} tabindex="-1">
+        <div class="sticker-intro">
+          <div class="sticker-count">{set.poses.length} stickers</div>
+          <h3 id={`title-${set.id}`}>{set.name}</h3>
+          <p>{set[locale]}</p>
+          <ButtonLink
+            variant="secondary"
+            href={`/brand/stickers/packs/${file}`}
+            download={file}
+            ariaLabel={`${t.packDownload} · ${set.name}`}
+          >
+            <Icon name="download" />
+            {t.packDownload}
+          </ButtonLink>
+          <small class="sticker-file">{file}</small>
+          <Link class="sticker-help" variant="inherit" href="#sticker-guide">
+            {t.packHelp} <Icon name="arrow-up" />
+          </Link>
+          {set.extra && (
+            <div class="sticker-update">
+              <p id={`extra-${set.id}`}>{t.packExtraTip}</p>
+              <Link
+                variant="inherit"
+                href={`/brand/stickers/packs/${set.extra.file}`}
+                download={set.extra.file}
+                aria-describedby={`extra-${set.id}`}
+              >
+                <Icon name="download" />
+                {t.packExtra}
+              </Link>
+            </div>
+          )}
+        </div>
+        <div>
+          <div class="sticker-grid">{stickers.slice(0, visibleCount)}</div>
+          {stickers.length > visibleCount && (
+            <Collapsible class="sticker-extra" icon="none">
+              <summary>
+                <span>{t.moreStickers} (+{stickers.length - visibleCount})</span>
+                <span>{t.fewerStickers}</span>
+                <Icon name="chevron-down" />
+              </summary>
+              <div class="sticker-grid">{stickers.slice(visibleCount)}</div>
+            </Collapsible>
+          )}
+        </div>
+      </section>
+    )
+  })}
+</section>
+<Dialog id="sticker-viewer" aria-labelledby="sticker-caption" closedby="any">
+  <div class="viewer-header">
+    <span class="sticker-count" data-position></span>
+    <form method="dialog">
+      <DialogClose type="submit" variant="ghost" size="icon" aria-label={t.closePreview}>
+        <Icon name="x" size="lg" />
+      </DialogClose>
+    </form>
+  </div>
+  <div class="viewer-stage">
+    <Button variant="ghost" size="icon" data-previous aria-label={t.previousSticker}>
+      <Icon name="arrow-left" size="lg" />
+    </Button>
+    <div data-picture></div>
+    <Button variant="ghost" size="icon" data-next aria-label={t.nextSticker}>
+      <Icon name="arrow-right" size="lg" />
+    </Button>
+  </div>
+  <h3 id="sticker-caption" aria-live="polite">{t.preview}</h3>
+  <ButtonLink class="primary-action" href="" download>
+    <Icon name="download" />
+    {t.download} · WebP
+  </ButtonLink>
+</Dialog>
+
+<script>
+  // Keep the original download links usable when scripting or modal dialogs are unavailable.
+  const viewer = document.querySelector<HTMLDialogElement>('#sticker-viewer')
+  const picture = viewer?.querySelector('[data-picture]')
+  const caption = viewer?.querySelector('#sticker-caption')
+  const position = viewer?.querySelector('[data-position]')
+  const download = viewer?.querySelector<HTMLAnchorElement>('a[download]')
+
+  if (viewer?.showModal && picture && caption && position && download) {
+    let current: HTMLAnchorElement[] = []
+    let index = 0
+
+    const show = (next: number) => {
+      index = (next + current.length) % current.length
+      const link = current[index]
+      const image = link?.querySelector('img')
+
+      if (!link || !image) return
+
+      picture.replaceChildren(image.cloneNode())
+      caption.textContent = link.title
+      position.textContent = `${link.closest('section')?.querySelector('h3')?.textContent} · ${index + 1} / ${current.length}`
+      download.href = link.pathname
+      download.download = link.download
+    }
+
+    for (const sheet of document.querySelectorAll('.sticker-sheet')) {
+      const links = Array.from(sheet.querySelectorAll<HTMLAnchorElement>('.sticker-thumb'))
+
+      links.forEach((link, number) => {
+        link.setAttribute('aria-haspopup', 'dialog')
+        link.setAttribute('aria-label', link.dataset.preview ?? link.title)
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+          event.preventDefault()
+          current = links
+          show(number)
+          viewer.showModal()
+        })
+      })
+    }
+
+    viewer.querySelector('[data-previous]')?.addEventListener('click', () => show(index - 1))
+    viewer.querySelector('[data-next]')?.addEventListener('click', () => show(index + 1))
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') show(index - 1)
+      if (event.key === 'ArrowRight') show(index + 1)
+    })
+  }
+</script>

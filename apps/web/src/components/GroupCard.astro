@@ -1,0 +1,28 @@
+---
+import Card from '@santi020k/lumen-astro/components/Card'
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import Image from '@santi020k/lumen-astro/components/Image'
+
+import type { Group, Locale } from '../content'
+import { copy, pagePath } from '../content'
+import { groupImageUrl } from '../lib/group-image'
+
+interface Props {
+  locale: Locale
+  group: Group
+}
+
+const { locale, group } = Astro.props
+const image = await groupImageUrl(group, 'card')
+---
+
+<Card as="article" variant="unstyled" class="group-card">
+  <a href={pagePath(locale, group.slug)}>
+    <Image src={image} alt="" width={180} height={180} radius="full" />
+    <div>
+      <h3>{group.name}</h3>
+      <p>{group.private ? copy[locale].private : group[locale].kicker}</p>
+    </div>
+    <Icon name={group.private ? 'lock-keyhole' : 'arrow-up-right'} />
+  </a>
+</Card>

@@ -1,0 +1,134 @@
+---
+import Accordion from '@santi020k/lumen-astro/components/Accordion'
+import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
+import Collapsible from '@santi020k/lumen-astro/components/Collapsible'
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import Image from '@santi020k/lumen-astro/components/Image'
+
+import type { Locale } from '../content'
+import { copy, groups, pagePath } from '../content'
+
+import GroupCard from './GroupCard.astro'
+import JoinNote from './JoinNote.astro'
+import StickerPack from './StickerPack.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = copy[locale]
+---
+
+<main id="main-content" tabindex="-1">
+  <section class="home-hero shell" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div class="edition">
+        <span class="spark"></span>
+        Medellín, Colombia
+        <span class="spark"></span>
+      </div>
+      <h1 id="hero-title" class="hero-wordmark">
+        <Image
+          src="/brand/web/logo.svg"
+          alt="El Culto"
+          width={1024}
+          height={304}
+          loading="eager"
+          fetchpriority="high"
+          radius="none"
+          fit="contain"
+        />
+      </h1>
+      <h2>{t.hero}</h2>
+      <p>{t.intro}</p>
+      <div class="hero-actions">
+        <ButtonLink class="primary-action" href="#grupos">
+          {t.heroCta}
+          <Icon name="arrow-down" />
+        </ButtonLink>
+        <ButtonLink class="text-action" variant="inline" href="#llegar">{t.join}</ButtonLink>
+      </div>
+    </div>
+    <figure class="hero-art">
+      <div class="year-stamp">
+        <Image src="/brand/web/2027.svg" width={190} height={56} alt="2027" loading="eager" radius="none" />
+      </div>
+      <Image
+        class="duo"
+        src="/brand/web/duo.svg"
+        alt={t.duo}
+        width={1440}
+        height={912}
+        loading="eager"
+        fetchpriority="high"
+        radius="none"
+        fit="contain"
+      />
+      <figcaption aria-hidden="true">
+        <span>Fede</span>
+        <span>Lito</span>
+      </figcaption>
+    </figure>
+  </section>
+  <nav class="group-strip" aria-label={t.groups}>
+    <div class="shell">
+      {groups.map(group => (
+        <a href={pagePath(locale, group.slug)}>{group.name}</a>
+      ))}
+    </div>
+  </nav>
+
+  <section id="grupos" tabindex="-1" class="section shell" aria-labelledby="groups-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">{t.groups}</p>
+        <h2 id="groups-title">{t.groupTitle}</h2>
+      </div>
+      <p>{t.groupCopy}</p>
+    </div>
+    <div class="group-grid">
+      {groups.map(group => <GroupCard {locale} {group} />)}
+    </div>
+    <aside class="announcement-note">
+      <Icon name="megaphone" />
+      <strong>{t.announcements}</strong>
+      <p>{t.announcementsCopy}</p>
+    </aside>
+  </section>
+
+  <section class="event-feature" aria-labelledby="event-title">
+    <div class="shell">
+      <Image src="/brand/stickers/cafe.webp" width={512} height={512} alt="" radius="none" />
+      <div>
+        <p class="eyebrow">{t.events}</p>
+        <h2 id="event-title">{t.eventTitle}</h2>
+        <p>{t.eventCopy}</p>
+        <ButtonLink href={pagePath(locale, 'events')} variant="secondary" showArrow>
+          {t.eventCta}
+        </ButtonLink>
+      </div>
+    </div>
+  </section>
+
+  <section id="pacto" class="section shell pact-section" tabindex="-1" aria-labelledby="pact-title">
+    <div>
+      <p class="eyebrow">{t.manifesto}</p>
+      <h2 id="pact-title">{t.pactTitle}</h2>
+      <p>{t.pactCopy}</p>
+    </div>
+    <Accordion icon="plus" variant="flush" class="pact-rules">
+      {t.rules.map(([title, body], index) => (
+        <Collapsible open={index === 0}>
+          <summary>
+            <span class="index-label">0{index + 1}</span>
+            {title}
+          </summary>
+          <p>{body}</p>
+        </Collapsible>
+      ))}
+    </Accordion>
+  </section>
+  <StickerPack {locale} />
+  <div class="shell"><JoinNote {locale} /></div>
+</main>

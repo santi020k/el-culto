@@ -1,0 +1,32 @@
+---
+import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
+import Image from '@santi020k/lumen-astro/components/Image'
+
+import type { Locale } from '../content'
+import { copy, pagePath } from '../content'
+
+interface Props {
+  locale: Locale
+  general?: boolean
+}
+
+const { locale, general = false } = Astro.props
+const t = copy[locale]
+---
+
+<section id="llegar" tabindex="-1" class="join-note" aria-labelledby="join-title">
+  <Image src="/brand/web/pregon.svg" width={140} height={149} alt="" radius="none" />
+  <div>
+    <h2 id="join-title">{t.join}</h2>
+    <p>{t.joinCopy}</p>
+  </div>
+  {!general && (
+    <ButtonLink
+      href={pagePath(locale, 'general')}
+      variant="secondary"
+      showArrow
+    >
+      {t.joinCta}
+    </ButtonLink>
+  )}
+</section>

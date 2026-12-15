@@ -1,0 +1,34 @@
+---
+import Icon from '@santi020k/lumen-astro/components/Icon'
+
+import type { Locale, PageKey } from '../content'
+import { copy, groups, pagePath } from '../content'
+
+interface Props {
+  locale: Locale
+  pageKey: PageKey
+}
+
+const { locale, pageKey } = Astro.props
+---
+
+<ul class="group-navigation">
+  {groups.map(group => (
+    <li>
+      <a
+        tabindex="0"
+        href={pagePath(locale, group.slug)}
+        aria-current={pageKey === group.slug ? 'page' : undefined}
+      >
+        <Icon name={group.icon} />
+        <span>{group.name}</span>
+        {group.private && (
+          <span class="nav-private">
+            <Icon name="lock-keyhole" />
+            <span>{copy[locale].navigation.private}</span>
+          </span>
+        )}
+      </a>
+    </li>
+  ))}
+</ul>

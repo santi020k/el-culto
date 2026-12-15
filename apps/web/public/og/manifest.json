@@ -1,0 +1,326 @@
+{
+  "generatorVersion": "1.2.2",
+  "routes": {
+    "/": {
+      "alt": "El Culto 2027 · Más parches. Más parceros. Fede guiña un ojo bajo su aureola ladeada. Lito, con cuernos rojos, sonríe de brazos cruzados.",
+      "description": "Somos un grupo de amigos en Medellín. Jugamos, armamos paseos y le ponemos fecha al «hay que vernos».",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "index.webp",
+          "primary": true,
+          "url": "/og/pages/index.webp?v=dbf8b65a0a23",
+          "version": "dbf8b65a0a23",
+          "width": 1200
+        }
+      ],
+      "pathname": "/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "El Culto | Más parches. Más parceros."
+    },
+    "/tech/": {
+      "alt": "El Culto 2027 · Tech. ¿Me probás esta app? Código, diseño y café. Fede escribe en un portátil rojo.",
+      "description": "Traé un boceto, una pantalla a medio hacer o ese error que solo te sale a vos. Acá aprendemos a diseñar y programar entre amigos.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "es-tech.webp",
+          "primary": true,
+          "url": "/og/pages/es-tech.webp?v=b059333eb470",
+          "version": "b059333eb470",
+          "width": 1200
+        }
+      ],
+      "pathname": "/tech/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "Tech | El Culto, entre amigos"
+    },
+    "/gaming/": {
+      "alt": "El Culto 2027 · Gaming. Nos falta uno. ¿Entrás? Una partida y nos vamos. Lito sostiene el control con las dos manos.",
+      "description": "Armamos equipo para jugar en línea. A veces ganamos. A veces nos quedamos en el chat de voz una hora después de perder.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "es-gaming.webp",
+          "primary": true,
+          "url": "/og/pages/es-gaming.webp?v=cc1798a2607f",
+          "version": "cc1798a2607f",
+          "width": 1200
+        }
+      ],
+      "pathname": "/gaming/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "Gaming | El Culto, entre amigos"
+    },
+    "/poker-night/": {
+      "alt": "El Culto 2027 · Poker Night. Esa cara te delata. Cartas, fichas y algo de picar. Lito sonríe y muestra tres cartas.",
+      "description": "Hay quien sabe disimular y hay quien se ríe apenas ve las cartas. Jugamos al póker entre amigos, con fichas y sin dinero.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "es-poker-night.webp",
+          "primary": true,
+          "url": "/og/pages/es-poker-night.webp?v=9d00c26fd88f",
+          "version": "9d00c26fd88f",
+          "width": 1200
+        }
+      ],
+      "pathname": "/poker-night/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "Poker Night | El Culto, entre amigos"
+    },
+    "/general/": {
+      "alt": "El Culto 2027 · General. ¿Quién dijo empanadas? Acá empieza el parche. Fede te guarda puesto con el café listo.",
+      "description": "Este es el chat de todos los días. Entre memes, antojos y recomendaciones, alguien pregunta «¿quién va?» y ya tenemos plan.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "es-general.webp",
+          "primary": true,
+          "url": "/og/pages/es-general.webp?v=dd1bc0d1bd59",
+          "version": "dd1bc0d1bd59",
+          "width": 1200
+        }
+      ],
+      "pathname": "/general/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "General | El Culto, entre amigos"
+    },
+    "/rodadas/": {
+      "alt": "El Culto 2027 · Rodadas. ¿A qué pueblo nos vamos? Carretera y café con vista. Fede maneja un convertible rojo.",
+      "description": "Acá armamos paseos en carros y motos. Vos proponés la ruta y entre todos buscamos dónde parar por un café con vista.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "es-rodadas.webp",
+          "primary": true,
+          "url": "/og/pages/es-rodadas.webp?v=767e1259b85b",
+          "version": "767e1259b85b",
+          "width": 1200
+        }
+      ],
+      "pathname": "/rodadas/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "Rodadas | El Culto, entre amigos"
+    },
+    "/consejo/": {
+      "alt": "El Culto 2027 · El Consejo. ¿Quién cuida la casa? El parche que cuida al parche. Fede guiña un ojo y Lito sonríe a su lado.",
+      "description": "El Consejo es el grupo privado de administradores de El Culto. Cuidamos el parche y a veces perdemos la seriedad con un sticker.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "es-consejo.webp",
+          "primary": true,
+          "url": "/og/pages/es-consejo.webp?v=d0dfdc3aa7bc",
+          "version": "d0dfdc3aa7bc",
+          "width": 1200
+        }
+      ],
+      "pathname": "/consejo/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "El Consejo | El Culto, entre amigos"
+    },
+    "/eventos/": {
+      "alt": "El Culto 2027 · Eventos. ¿Y si armamos algo? Una silla más. Lito salta entre el confeti.",
+      "description": "En El Culto le decimos Rito a cada encuentro. Para arrancar el año tenemos estas tres ideas. Elegí una y proponela en tu grupo.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "es-events.webp",
+          "primary": true,
+          "url": "/og/pages/es-events.webp?v=8d982dd59c51",
+          "version": "8d982dd59c51",
+          "width": 1200
+        }
+      ],
+      "pathname": "/eventos/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "Eventos 2027 | El Culto"
+    },
+    "/en/": {
+      "alt": "El Culto 2027 · More plans. More friends. Fede winks beneath his tilted halo. Lito, sporting red horns, grins with his arms crossed.",
+      "description": "We’re a group of friends in Medellín. We play games, take road trips and put a date on “let’s catch up sometime.”",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "en.webp",
+          "primary": true,
+          "url": "/og/pages/en.webp?v=cf3dffbe37bc",
+          "version": "cf3dffbe37bc",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "El Culto | More plans. More friends."
+    },
+    "/en/tech/": {
+      "alt": "El Culto 2027 · Tech. Try my app for a sec? Code, design and coffee. Fede types on a red laptop.",
+      "description": "Bring a sketch, a half-built screen or that bug that only happens on your phone. We learn to design and code by building things with friends.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "en-tech.webp",
+          "primary": true,
+          "url": "/og/pages/en-tech.webp?v=a78d8994b81b",
+          "version": "a78d8994b81b",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/tech/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "Tech | El Culto, among friends"
+    },
+    "/en/gaming/": {
+      "alt": "El Culto 2027 · Gaming. One spot left. You in? Just one more round. Lito holds a game controller in both hands.",
+      "description": "We team up to play online. Sometimes we win. Sometimes we’re still in voice chat an hour after we’ve lost.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "en-gaming.webp",
+          "primary": true,
+          "url": "/og/pages/en-gaming.webp?v=e908073852d5",
+          "version": "e908073852d5",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/gaming/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "Gaming | El Culto, among friends"
+    },
+    "/en/poker-night/": {
+      "alt": "El Culto 2027 · Poker Night. That grin gave you away. Cards, chips and snacks. Lito grins and holds up three cards.",
+      "description": "Some of us can bluff. Some of us start laughing the second we see our cards. We play poker for fun with chips and no cash at stake.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "en-poker-night.webp",
+          "primary": true,
+          "url": "/og/pages/en-poker-night.webp?v=df641e2c60a8",
+          "version": "df641e2c60a8",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/poker-night/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "Poker Night | El Culto, among friends"
+    },
+    "/en/general/": {
+      "alt": "El Culto 2027 · General. Did someone say empanadas? It all starts here. Fede saves you a seat with coffee in hand.",
+      "description": "This is our everyday group chat. Somewhere between the memes and the food tips, someone asks “Who’s coming?” and we’ve got a plan.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "en-general.webp",
+          "primary": true,
+          "url": "/og/pages/en-general.webp?v=384c933898e1",
+          "version": "384c933898e1",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/general/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "General | El Culto, among friends"
+    },
+    "/en/rodadas/": {
+      "alt": "El Culto 2027 · Rodadas. Which town is next? Road trips and coffee stops. Fede drives a red convertible.",
+      "description": "We plan car and motorcycle trips together. You pick the route and we’ll find a coffee stop with a view.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "en-rodadas.webp",
+          "primary": true,
+          "url": "/og/pages/en-rodadas.webp?v=31a33601ce8b",
+          "version": "31a33601ce8b",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/rodadas/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "Rodadas | El Culto, among friends"
+    },
+    "/en/consejo/": {
+      "alt": "El Culto 2027 · El Consejo. Who keeps things running? Looking out for the crew. Fede winks and Lito grins beside him.",
+      "description": "El Consejo is the private group for El Culto’s admins. We look after the community. One good sticker and we’re all laughing again.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "en-consejo.webp",
+          "primary": true,
+          "url": "/og/pages/en-consejo.webp?v=da1c4ae2546a",
+          "version": "da1c4ae2546a",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/consejo/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "El Consejo | El Culto, among friends"
+    },
+    "/en/events/": {
+      "alt": "El Culto 2027 · Events. Want to make plans? One more chair. Lito jumps into the air amid falling confetti.",
+      "description": "At El Culto we call each get-together a Rito. Here are three ideas to start the year. Pick one to suggest to your group.",
+      "images": [
+        {
+          "format": "webp",
+          "height": 630,
+          "output": "en-events.webp",
+          "primary": true,
+          "url": "/og/pages/en-events.webp?v=f748f19bd771",
+          "version": "f748f19bd771",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/events/",
+      "schemaTypes": [
+        "Organization"
+      ],
+      "title": "Events in 2027 | El Culto"
+    }
+  },
+  "version": 1
+}

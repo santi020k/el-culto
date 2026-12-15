@@ -1,0 +1,145 @@
+---
+import Badge from '@santi020k/lumen-astro/components/Badge'
+import Breadcrumb from '@santi020k/lumen-astro/components/Breadcrumb'
+import Card from '@santi020k/lumen-astro/components/Card'
+import Collapsible from '@santi020k/lumen-astro/components/Collapsible'
+import CopyButton from '@santi020k/lumen-astro/components/CopyButton'
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import Image from '@santi020k/lumen-astro/components/Image'
+import Tabs from '@santi020k/lumen-astro/components/Tabs'
+import TabsList from '@santi020k/lumen-astro/components/TabsList'
+import TabsPanel from '@santi020k/lumen-astro/components/TabsPanel'
+import TabsTrigger from '@santi020k/lumen-astro/components/TabsTrigger'
+
+import type { Locale } from '../content'
+import { archivedIdeas, copy, pagePath, plans } from '../content'
+
+import JoinNote from './JoinNote.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = copy[locale]
+const categories = ['all', 'outside', 'city', 'table'] as const
+---
+
+<main id="main-content" tabindex="-1" class="shell events-page">
+  <Breadcrumb
+    class="breadcrumbs"
+    aria-label={locale === 'es' ? 'Ruta de navegación' : 'Breadcrumb'}
+    items={[
+      { href: pagePath(locale, 'home'), label: t.home },
+      { label: t.events }
+    ]}
+  />
+  <section class="events-hero" aria-labelledby="events-title">
+    <div>
+      <p class="eyebrow">{t.eventEyebrow}</p>
+      <h1 id="events-title" class="multiline">
+        {t.eventPageTitle}
+      </h1>
+      <p class="lead">{t.eventPageCopy}</p>
+    </div>
+    <Image
+      src="/brand/web/fiesta.svg"
+      alt={t.eventAlt}
+      width={340}
+      radius="none"
+      height={362}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </section>
+  <aside class="event-status">
+    <Icon name="calendar-days" />
+    <p>{t.eventStatus}</p>
+  </aside>
+  <section class="section plans" aria-labelledby="ideas-title">
+    <h2 id="ideas-title">{t.ideas}</h2>
+    <div class="plan-grid">
+      {plans.map(plan => (
+        <Card as="article" class="plan" variant="unstyled">
+          <Image src={`/brand/web/${plan.art}.svg`} width={170} height={181} alt="" radius="none" />
+          <h3>{plan[locale].name}</h3>
+          <p>{plan[locale].description}</p>
+          <Collapsible icon="plus" class="message">
+            <summary>{t.draft}</summary>
+            <blockquote>{plan[locale].message}</blockquote>
+            <CopyButton
+              size="sm"
+              value={plan[locale].message}
+              label={t.copyMessage}
+              copiedLabel={t.copied}
+              errorLabel={t.copyError}
+              recoveryLabel={t.manual}
+            >
+              {t.copyMessage}
+            </CopyButton>
+          </Collapsible>
+        </Card>
+      ))}
+    </div>
+  </section>
+  <section class="section event-cycle" aria-labelledby="cycle-title">
+    <div class="section-heading">
+      <h2 id="cycle-title">{t.cycleTitle}</h2>
+    </div>
+    <ol>
+      {t.cycle.map(([title, text], index) => (
+        <li>
+          <span class="cycle-number">0{index + 1}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <Collapsible icon="plus" class="event-catalog" id="archivo">
+    <summary>{t.archive}</summary>
+    <p>{t.archiveNote}</p>
+    <Tabs initialValue="all" class="event-tabs">
+      <TabsList
+        aria-label={locale === 'es' ? 'Tipos de planes' : 'Types of plans'}
+      >
+        {categories.map((category, index) => (
+          <TabsTrigger
+            value={category}
+            id={`tab-${category}`}
+            aria-controls={`panel-${category}`}
+            aria-selected={index === 0}
+            tabindex={index === 0 ? 0 : -1}
+          >
+            {t.filters[index]}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+      {categories.map(category => (
+        <TabsPanel
+          value={category}
+          id={`panel-${category}`}
+          aria-labelledby={`tab-${category}`}
+          hidden={category !== 'all'}
+        >
+          <div class="event-grid">
+            {archivedIdeas
+              .filter(
+                event => category === 'all' || event.category === category
+              )
+              .map(event => (
+                <Card as="article" variant="unstyled" class="event-card">
+                  <h3>{event[locale].name}</h3>
+                  <p>{event[locale].description}</p>
+                  <Badge variant="outline">
+                    {t.filters[categories.indexOf(event.category)]}
+                  </Badge>
+                </Card>
+              ))}
+          </div>
+        </TabsPanel>
+      ))}
+    </Tabs>
+  </Collapsible>
+  <JoinNote {locale} />
+</main>

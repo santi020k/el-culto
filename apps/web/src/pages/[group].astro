@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from 'astro'
+
+import GroupPage from '../components/GroupPage.astro'
+import type { GroupSlug } from '../content'
+import { groups } from '../content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+export const getStaticPaths = (() => groups.map(group => ({
+  params: { group: group.slug },
+  props: { slug: group.slug }
+}))) satisfies GetStaticPaths
+
+interface Props {
+  slug: GroupSlug
+}
+
+const { slug } = Astro.props
+---
+
+<BaseLayout locale="es" pageKey={slug}>
+  <GroupPage locale="es" {slug} />
+</BaseLayout>

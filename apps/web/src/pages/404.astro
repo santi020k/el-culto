@@ -1,0 +1,23 @@
+---
+import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
+import Image from '@santi020k/lumen-astro/components/Image'
+
+import { copy, pagePath } from '../content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout locale="es" pageKey="home" notFound>
+  <main id="main-content" tabindex="-1" class="shell not-found">
+    <p class="eyebrow">404 / El Culto</p>
+    <Image src="/brand/web/diablito.svg" width={190} height={202} loading="eager" alt="" radius="none" />
+    <h1>{copy.es.notFound}</h1>
+    <p>{copy.es.notFoundCopy}</p>
+    <ButtonLink class="primary-action" href={pagePath('es', 'home')} showArrow>
+      {copy.es.notFoundCta}
+    </ButtonLink>
+    <p lang="en"><strong>{copy.en.notFound}</strong> {copy.en.notFoundCopy}</p>
+    <ButtonLink href={pagePath('en', 'home')} variant="secondary" lang="en">
+      {copy.en.notFoundCta}
+    </ButtonLink>
+  </main>
+</BaseLayout>

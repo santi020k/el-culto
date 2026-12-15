@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreBinaries": ["quality"],
+  "workspaces": {
+    ".": {
+      "entry": ["pawl.config.mjs", "scripts/*.test.mjs"]
+    },
+    "apps/web": {
+      "entry": [
+        "src/pages/**/*.astro",
+        "src/components/**/*.astro",
+        "src/layouts/**/*.astro",
+        "src/**/*.test.ts",
+        "og.audit.config.mjs",
+        "scripts/generate-og-images.mjs",
+        "tests/**/*.ts"
+      ]
+    }
+  }
+}

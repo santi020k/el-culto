@@ -1,0 +1,109 @@
+version: "0.2"
+language: en,es
+import:
+  - "@cspell/dict-es-es/cspell-ext.json"
+useGitignore: true
+ignorePaths:
+  - node_modules
+  - dist
+  - coverage
+  - .astro
+  - .astro-doctor
+  - .turbo
+  - .wrangler
+  - pnpm-lock.yaml
+  - apps/web/public/og/manifest.json
+  # The original handbook is preserved verbatim with the retired artwork.
+  - packages/brand-kit/archive/2026/README.md
+
+# Colombian Spanish words and verb forms in the website and WhatsApp handbook.
+dictionaryDefinitions:
+  - name: el-culto
+    path: ./cspell-el-culto.txt
+    addWords: true
+dictionaries:
+  - el-culto
+
+# Tools, dependencies and terms shared across the workspace.
+words:
+  - actionlint
+  - autobuild
+  - cloudflare
+  - commitprompt
+  - contentinfo
+  - cutover
+  - domexception
+  - esbuild
+  - fflate
+  - flipbook
+  - fontkit
+  - fontsource
+  - formdata
+  - fraunces
+  - frontmatter
+  - github
+  - haspopup
+  - infisical
+  - inlines
+  - katex
+  - knip
+  - lighthouseci
+  - lighthouserc
+  - lockfiles
+  - micromark
+  - Miniflare
+  - minimatch
+  - nodir
+  - oidc
+  - outdir
+  - oxlint
+  - pageerror
+  - pawl
+  - pipefail
+  - postcss
+  - precommit
+  - santi
+  - sarif
+  - smol
+  - tlsv
+  - tsconfigs
+  - unclipped
+  - unrs
+  - wastickers
+  - webmanifest
+  - webp
+  - wght
+  - whatsapp
+  - wordmark
+  - workerd
+  - worktree
+  - worktrees
+  - wrangler
+
+overrides:
+  # Scope nonstandard spellings to their exact sources and these declarations.
+  - filename: [cspell.config.yaml, .github/dependabot.yml]
+    words: [monday]
+  - filename: [cspell.config.yaml, apps/web/scripts/brand-assets.test.mjs]
+    words: [spanish]
+  - filename: [cspell.config.yaml, apps/web/scripts/generate-*.mjs]
+    words: [colours, greyscale]
+  # Original asset filenames omit accents. Require accents in running text.
+  - filename:
+      - cspell.config.yaml
+      - apps/web/scripts/generate-event-avatar-preview.mjs
+    words: [cumpleanos, sesion]
+  - filename:
+      - cspell.config.yaml
+      - apps/web/scripts/generate-brand-motion.mjs
+      - apps/web/scripts/generate-identity.mjs
+      - apps/web/src/components/JoinNote.astro
+      - apps/web/src/content.ts
+      - packages/brand-kit/artwork.mjs
+      - packages/brand-kit/README.md
+    words: [pregon]
+  - filename: [cspell.config.yaml, apps/web/src/content.ts]
+    words: [bendicion, conta, hagamosle, mocion, objecion, oposicion, sesion]
+  # This substring of GHSA-238p-pmpm-9mq7 is a typo anywhere else.
+  - filename: [cspell.config.yaml, docs/maintenance.md, pnpm-workspace.yaml]
+    words: [pmpm]

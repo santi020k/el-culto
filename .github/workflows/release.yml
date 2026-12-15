@@ -1,0 +1,98 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Verify and release
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up pnpm workspace
+        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        with:
+          node-version-file: ".node-version"
+
+      - name: Install Playwright browsers
+        run: pnpm --filter @the-cult/web exec playwright install --with-deps chromium webkit
+
+      - name: Verify repository
+        uses: santi020k/quality@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        with:
+          version: v2.1.0
+          changed-only: "false"
+          report-level: warning
+          fail-level: warning
+          require-checks: "true"
+
+      - name: Resolve release version
+        id: version
+        shell: bash
+        run: |
+          version="$(node --input-type=module -e "import manifest from './package.json' with { type: 'json' }; process.stdout.write(manifest.version)")"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid release version: $version" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          if [[ "$version" == *-* ]]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
+          previous_version="$(git show "${GITHUB_SHA}^:package.json" 2>/dev/null | node --input-type=module -e "let input = ''; process.stdin.on('data', chunk => input += chunk); process.stdin.on('end', () => process.stdout.write(JSON.parse(input).version))" || true)"
+          if [[ "$previous_version" == "$version" ]]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create immutable GitHub release
+        env:
+          CHANGED: ${{ steps.version.outputs.changed }}
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ steps.version.outputs.prerelease }}
+          TAG: ${{ steps.version.outputs.tag }}
+        shell: bash
+        run: |
+          release_flags=()
+          if [[ "$PRERELEASE" == "true" ]]; then
+            release_flags+=(--prerelease)
+          fi
+          if git rev-parse --verify --quiet "refs/tags/$TAG" >/dev/null; then
+            tag_sha="$(git rev-list -n 1 "$TAG")"
+            if [[ "$CHANGED" == "true" && "$tag_sha" != "$GITHUB_SHA" ]]; then
+              echo "$TAG resolves to $tag_sha instead of $GITHUB_SHA; refusing to move an immutable tag." >&2
+              exit 1
+            fi
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              echo "$TAG already resolves to this commit and its release exists."
+              exit 0
+            fi
+            if [[ "$tag_sha" != "$GITHUB_SHA" ]]; then
+              echo "$TAG exists without a release at $tag_sha; publish a new version for $GITHUB_SHA." >&2
+              exit 1
+            fi
+            gh release create "$TAG" --title "$TAG" --generate-notes --verify-tag "${release_flags[@]}"
+            exit 0
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "A release named $TAG exists without a matching tag; refusing to continue." >&2
+            exit 1
+          fi
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes "${release_flags[@]}"

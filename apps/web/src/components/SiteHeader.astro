@@ -1,0 +1,226 @@
+---
+import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
+import Collapsible from '@santi020k/lumen-astro/components/Collapsible'
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import Image from '@santi020k/lumen-astro/components/Image'
+import NavigationMenu from '@santi020k/lumen-astro/components/NavigationMenu'
+
+import type { Locale, PageKey } from '../content'
+import { copy, groups, pagePath } from '../content'
+
+import GroupNavigation from './GroupNavigation.astro'
+
+interface Props {
+  locale: Locale
+  pageKey: PageKey
+  notFound?: boolean
+}
+
+const { locale, pageKey, notFound = false } = Astro.props
+const t = copy[locale]
+const showMark = pageKey === 'home' && !notFound
+const currentGroup = groups.find(group => group.slug === pageKey)
+const alternateLocale = locale === 'es' ? 'en' : 'es'
+---
+
+<header class="site-header">
+  <div class="header-inner shell">
+    <a
+      tabindex="0"
+      class="brand-mark"
+      href={pagePath(locale, 'home')}
+    >
+      <Image
+        src={showMark ? '/brand/web/mark.svg' : '/brand/web/logo.svg'}
+        alt={`El Culto · ${t.home}`}
+        width={showMark ? 54 : 145}
+        height={showMark ? 54 : 43}
+        loading="eager"
+        radius="none"
+        fit="contain"
+      />
+    </a>
+    <NavigationMenu
+      class="desktop-nav"
+      variant="unstyled"
+      aria-label={t.navigation.main}
+    >
+      <a
+        tabindex="0"
+        class="nav-link"
+        href={pagePath(locale, 'home')}
+        aria-current={!notFound && pageKey === 'home' ? 'page' : undefined}
+      >
+        {t.home}
+      </a>
+      <Collapsible icon="none" class="group-menu" data-site-menu>
+        <summary tabindex="0" class="nav-link" data-active={Boolean(currentGroup)}>
+          {t.navigation.groups}
+          {currentGroup && (
+            <span class="nav-current-group">/ {currentGroup.name}</span>
+          )}
+          <Icon name="chevron-down" />
+        </summary>
+        <div class="group-menu-panel">
+          <GroupNavigation {locale} {pageKey} />
+          <a
+            tabindex="0"
+            class="all-groups-link"
+            href={`${pagePath(locale, 'home')}#grupos`}
+          >
+            {t.back}
+            <Icon name="arrow-right" />
+          </a>
+        </div>
+      </Collapsible>
+      <a
+        tabindex="0"
+        class="nav-link"
+        href={pagePath(locale, 'events')}
+        aria-current={pageKey === 'events' ? 'page' : undefined}
+      >
+        {t.navigation.events}
+      </a>
+      <a class="nav-link" href={`${pagePath(locale, 'home')}#pacto`}>{t.manifesto}</a>
+    </NavigationMenu>
+    <ButtonLink
+      tabindex="0"
+      class="language-link"
+      variant="ghost"
+      href={pagePath(alternateLocale, pageKey)}
+      hreflang={alternateLocale}
+      lang={alternateLocale}
+      aria-label={`${alternateLocale.toUpperCase()} · ${t.language}`}
+    >
+      <Icon name="globe" />
+      {alternateLocale.toUpperCase()}
+    </ButtonLink>
+    <Collapsible icon="none" class="mobile-nav" data-site-menu>
+      <summary tabindex="0" aria-label={t.navigation.menu}>
+        <span>{t.navigation.menu}</span>
+        <Icon class="menu-open-icon" name="menu" />
+        <Icon class="menu-close-icon" name="x" />
+      </summary>
+      <NavigationMenu
+        class="mobile-menu-panel"
+        variant="unstyled"
+        aria-label={t.navigation.mobile}
+      >
+        <div class="mobile-main-links">
+          <a
+            tabindex="0"
+            href={pagePath(locale, 'home')}
+            aria-current={!notFound && pageKey === 'home' ? 'page' : undefined}
+          >
+            <Icon name="house" />
+            {t.home}
+          </a>
+          <a
+            tabindex="0"
+            href={pagePath(locale, 'events')}
+            aria-current={pageKey === 'events' ? 'page' : undefined}
+          >
+            <Icon name="calendar-days" />
+            {t.navigation.events}
+          </a>
+        </div>
+        <a class="nav-link" href={`${pagePath(locale, 'home')}#pacto`}>{t.manifesto}</a>
+        <p class="nav-section-label">{t.groups}</p>
+        <GroupNavigation {locale} {pageKey} />
+        <a tabindex="0" class="all-groups-link" href={`${pagePath(locale, 'home')}#grupos`}>
+          {t.back}
+          <Icon name="arrow-right" />
+        </a>
+      </NavigationMenu>
+    </Collapsible>
+  </div>
+</header>
+
+<script>
+const menus = [
+  ...document.querySelectorAll<HTMLDetailsElement>('[data-site-menu]')
+]
+
+const closeMenu = (menu: HTMLDetailsElement, restoreFocus = false) => {
+  menu.open = false
+
+  if (restoreFocus) menu.querySelector('summary')?.focus()
+}
+
+for (const menu of menus) {
+  menu.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.open) return
+
+    event.preventDefault()
+
+    closeMenu(menu, true)
+  })
+
+  menu.addEventListener('focusout', event => {
+    if (
+      event.relatedTarget instanceof Node &&
+      !menu.contains(event.relatedTarget)
+    )
+      closeMenu(menu)
+  })
+
+  menu.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return
+
+    const link = event.target.closest('a')
+
+    if (!link) return
+
+    const destination = new URL(link.href)
+
+    if (destination.pathname === location.pathname && destination.hash) {
+      closeMenu(menu)
+
+      document
+        .getElementById(destination.hash.slice(1))
+        ?.focus({ preventScroll: true })
+    }
+  })
+}
+
+document.addEventListener('click', event => {
+  for (const menu of menus) {
+    if (
+      menu.open &&
+      event.target instanceof Node &&
+      !menu.contains(event.target)
+    ) {
+      closeMenu(menu, menu.contains(document.activeElement))
+    }
+  }
+})
+
+// The active menu can change on window resize or text-only zoom.
+const visibleMenu = () => menus.find(menu => menu.getClientRects().length > 0)
+const menuForFocus = (target: EventTarget | null) =>
+  menus.find(menu => target instanceof Node && (menu.closest('.desktop-nav') ?? menu).contains(target))
+let focusedMenu = menuForFocus(document.activeElement)
+
+document.addEventListener('focusin', event => {
+  focusedMenu = menuForFocus(event.target)
+})
+
+document.addEventListener('focusout', () => {
+  // Hiding the navigation can blur its link before the resize observer runs.
+  if (focusedMenu?.getClientRects().length) focusedMenu = undefined
+})
+
+let currentMenu = visibleMenu()
+const observer = new ResizeObserver(() => {
+  const nextMenu = visibleMenu()
+  if (nextMenu === currentMenu) return
+
+  if (currentMenu && (currentMenu.open || currentMenu === focusedMenu)) {
+    closeMenu(currentMenu)
+    nextMenu?.querySelector('summary')?.focus()
+  }
+  currentMenu = nextMenu
+})
+
+for (const menu of menus) observer.observe(menu)
+</script>

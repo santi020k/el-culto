@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "global_inputs": [
+    "quality-impact.json",
+    "quality.yml",
+    ".quality-version",
+    ".github/",
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "turbo.json",
+    ".node-version",
+    "packages/brand-kit/",
+    "apps/web/package.json",
+    "apps/web/scripts/",
+    "pawl.config.mjs",
+    "biome.json",
+    ".pawl/",
+    "cspell.config.yaml",
+    "cspell.json",
+    "cspell-el-culto.txt",
+    "knip.json",
+    "scripts/"
+  ],
+  "ignored_inputs": [],
+  "nodes": {
+    "security": {
+      "inputs": [],
+      "always": true,
+      "command": "pnpm",
+      "args": ["run", "audit"]
+    },
+    "documentation": {
+      "inputs": ["README.md", "docs/"],
+      "command": "pnpm",
+      "args": ["run", "lint"]
+    },
+    "website": {
+      "inputs": ["apps/web/"],
+      "command": "pnpm",
+      "args": ["run", "build"]
+    },
+    "browser": {
+      "inputs": [],
+      "depends_on": ["website"],
+      "command": "pnpm",
+      "args": ["run", "test"]
+    }
+  }
+}

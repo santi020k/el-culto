@@ -1,0 +1,54 @@
+---
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import Image from '@santi020k/lumen-astro/components/Image'
+
+import type { Locale } from '../content'
+import { copy, groups, pagePath } from '../content'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = copy[locale]
+---
+
+<footer class="site-footer">
+  <div class="footer-top shell">
+    <div>
+      <a class="footer-wordmark" href={pagePath(locale, 'home')}>
+        <Image
+          src="/brand/web/logo-dark.svg"
+          alt="El Culto"
+          width={232}
+          height={69}
+          radius="none"
+          fit="contain"
+        />
+      </a>
+      <p>{t.footer}</p>
+    </div>
+    <nav
+      aria-label={
+        locale === 'es' ? 'Grupos y encuentros' : 'Groups and gatherings'
+      }
+    >
+      {groups.map(group => (
+        <a href={pagePath(locale, group.slug)}>{group.name}</a>
+      ))}
+      <a href={pagePath(locale, 'events')}>{t.navigation.events}</a>
+      <a href={`${pagePath(locale, 'home')}#stickers`}>Stickers</a>
+    </nav>
+  </div>
+  <div class="footer-bottom shell">
+    <span>El Culto © {new Date().getFullYear()}</span>
+    <a href="https://lumen.santi020k.com">
+      {t.lumen}
+      <Icon name="arrow-up-right" />
+    </a>
+    <a href="https://santi020k.com">
+      santi020k
+      <Icon name="arrow-up-right" />
+    </a>
+  </div>
+</footer>

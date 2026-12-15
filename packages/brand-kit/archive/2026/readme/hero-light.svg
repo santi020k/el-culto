@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="readme-title readme-description">
+  <title id="readme-title">El Culto — A shared place. A community of our own.</title>
+  <desc id="readme-description">Community · Encuentros · Historias. Decorative gather illustration in the project's existing palette.</desc>
+  <!-- README artwork. Palette and naming follow this repository's existing brand sources. -->
+  <rect x="1" y="1" width="1198" height="358" rx="22" fill="#fff8e8" stroke="#347d55" stroke-opacity=".24"/>
+  <path d="M778 25V335" stroke="#347d55" stroke-opacity=".16"/>
+  <g fill="none" stroke="#347d55" stroke-opacity=".07"><circle cx="1025" cy="180" r="205"/><circle cx="1025" cy="180" r="238"/></g>
+
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif"><text x="48" y="56" font-size="13" font-weight="600" letter-spacing="2" fill="#347d55">COMMUNITY · GATHERINGS · STORIES</text><text x="48" y="148" font-size="62.0" font-weight="700" letter-spacing="-1.8" fill="#070808">El Culto</text><text x="50" y="203" font-size="27" fill="#070808">A shared place.</text><text x="50" y="241" font-size="27" fill="#070808">A community of our own.</text><path d="M50 287H642" stroke="#347d55" stroke-opacity=".3"/><text x="50" y="320" font-family="ui-monospace,monospace" font-size="13" letter-spacing="1" fill="#347d55">santi020k / cult</text></g>
+  <g transform="translate(825 32)" stroke-linecap="round" stroke-linejoin="round"><circle cx="150" cy="145" r="58" fill="none" stroke="#347d55" stroke-width="2"/>
+<circle cx="150" cy="145" r="94" fill="none" stroke="#347d55" stroke-width="2"/>
+<circle cx="150" cy="145" r="130" fill="none" stroke="#347d55" stroke-width="2"/>
+<path d="M150 145L255.0 145.0" stroke="#347d55" stroke-width="2"/><circle cx="255.0" cy="145.0" r="24" fill="#ff7b69" opacity=".8"/>
+<path d="M150 145L182.4 244.9" stroke="#347d55" stroke-width="2"/><circle cx="182.4" cy="244.9" r="24" fill="#347d55" opacity=".8"/>
+<path d="M150 145L65.1 206.7" stroke="#347d55" stroke-width="2"/><circle cx="65.1" cy="206.7" r="24" fill="#ff7b69" opacity=".8"/>
+<path d="M150 145L65.1 83.3" stroke="#347d55" stroke-width="2"/><circle cx="65.1" cy="83.3" r="24" fill="#347d55" opacity=".8"/>
+<path d="M150 145L182.4 45.1" stroke="#347d55" stroke-width="2"/><circle cx="182.4" cy="45.1" r="24" fill="#ff7b69" opacity=".8"/>
+<circle cx="150" cy="145" r="38" fill="#fff8e8" stroke="#347d55" stroke-width="3"/></g>
+</svg>
