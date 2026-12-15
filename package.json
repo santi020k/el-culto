@@ -50,7 +50,7 @@
     "*.{md,mdx,json,astro,js,mjs,cjs,ts,mts,cts,jsx,tsx,css,yml,yaml,webmanifest}": "cspell --config cspell.config.yaml --no-progress --gitignore --dot --no-must-find-files"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@cspell/dict-es-es": "^3.0.9",
     "@santi020k/astro-doctor": "^1.7.0",
     "@santi020k/commitprompt": "^1.1.0",
