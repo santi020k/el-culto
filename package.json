@@ -1,6 +1,6 @@
 {
   "name": "the-cult",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "private": true,
   "description": "El Culto monorepo: community website and brand surface for cult.santi020k.com.",
   "homepage": "https://cult.santi020k.com",
@@ -42,7 +42,7 @@
     "quality": "quality check --require-checks --fail-level warning",
     "spellcheck": "cspell --config cspell.config.yaml --no-progress --gitignore --dot \"**/*.{md,mdx,json,astro,ts,js,mjs,css,yml,yaml,webmanifest}\"",
     "test": "turbo run test",
-    "test:ci": "node --test apps/web/scripts/brand-assets.test.mjs apps/web/scripts/ci-scope.test.mjs apps/web/scripts/website-artifact.test.mjs apps/web/scripts/security-dependencies.test.mjs scripts/tooling.test.mjs",
+    "test:ci": "node --test apps/web/scripts/brand-assets.test.mjs apps/web/scripts/ci-scope.test.mjs apps/web/scripts/website-artifact.test.mjs apps/web/scripts/website-inputs.test.mjs apps/web/scripts/security-dependencies.test.mjs scripts/tooling.test.mjs",
     "verify": "pnpm run test:ci && pnpm run audit && pnpm run spellcheck && pnpm run knip && pnpm run doctor && pnpm run lint:config && pnpm run lint && turbo run check build test && pnpm --filter @the-cult/web run check:privacy"
   },
   "lint-staged": {
