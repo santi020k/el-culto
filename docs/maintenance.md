@@ -86,6 +86,64 @@ requests use the shorter set of checks, including Pawl, spelling, security and s
 All other runs call `pnpm run verify`, including release and deployment. Keep this
 direction to avoid recursion.
 
+### Validation scope
+
+`pnpm run verify` runs the full suite. It covers tooling regressions, the dependency
+audit at every severity, spelling, unused code, Astro Doctor, configuration, lint,
+types, build, metadata, unit tests, browser tests and privacy checks. Each Playwright
+run starts a production preview on an available local port.
+
+The [CI selector](../apps/web/scripts/ci-scope.mjs) keeps tooling and selector tests,
+audit, spelling, unused-code checks, configuration, lint, formatting and source privacy
+for ordinary pull requests limited to the root README or eligible Markdown files
+directly in `docs/`. Changes to source, artwork, nested docs, configuration or unknown
+paths run the full suite. So do pushes, release branches, manual runs and comparisons
+with missing history. Run `pnpm run ci:check --full` to force full verification.
+
+In a local Node 22 benchmark with fresh fixtures and remote caching disabled,
+the documentation checks took 43.79 s against 115.99 s for full verification
+(62.2% less time). Two warm pairs had medians of 26.15 s and 79.28 s respectively
+(67.0% less). Both commands passed. Installation time was excluded. The host load
+declined during the measurements, so these samples cannot predict hosted CI times.
+
+### Lighthouse
+
+After `pnpm run build`, run `pnpm run lighthouse` with Chrome installed or set
+`CHROME_PATH` to the browser executable. The GitHub Ubuntu runner includes Chrome.
+The official runner audits five routes three times each in an isolated local preview
+using the desktop preset. It applies optimistic aggregation and the
+[performance budgets](../apps/web/scripts/lighthouse-budgets.ts).
+Missing measurements and navigation failures fail the check. HTML and JSON reports
+and assertion results stay in the ignored `apps/web/.lighthouseci/` directory.
+
+### Asset generation
+
+Run these commands from the repository root.
+
+| Task                                                                                              | Command                                             |
+| ------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Rebuild vector artwork, stickers, avatars, campaign posts, animation, web assets and social cards | `pnpm run generate:brand`                           |
+| Prepare logos, icons and optimized artwork for the site                                           | `pnpm --filter @the-cult/web run generate:brand`    |
+| Force a rebuild of every social card                                                              | `pnpm --filter @the-cult/web run generate:og:force` |
+| Check that the social cards are current                                                           | `pnpm --filter @the-cult/web run check:og`          |
+
+Development and production builds prepare the web assets automatically. Git ignores
+optimized web variants. The [brand kit](../packages/brand-kit/README.md) owns the source
+artwork. Keep the [2026 archive](../packages/brand-kit/archive/2026) outside the served site.
+Each public route uses a versioned image URL from the social card manifest so a changed
+card gets a new URL. Commit the updated cards and manifest together.
+
+### Privacy checks
+
+Every build runs `pnpm --filter @the-cult/web run check:privacy`. Run it manually
+after building or add `--source-only` to check tracked and unignored files without
+a build. The scan looks for WhatsApp invitation and contact links, including common
+URL, HTML and JSON encodings. It reports paths without printing links or tokens.
+
+Check images, QR codes, Git history, hosted logs and shared artifacts separately.
+Keep environment files and private messages out of published material. If a link
+reaches the public site, ask an admin to reset it even if the repository is private.
+
 ### Updating the checks
 
 - Edit [the Pawl policy](../pawl.config.mjs), run `pnpm run lint:sync` and review
@@ -144,6 +202,10 @@ select the complete graph. Planning does not execute or replace release checks.
 The stable `Quality gate` requires both verification and planning to succeed.
 
 [santi020k/el-culto](https://github.com/santi020k/el-culto) owns releases and deployments.
+Both `SITE_URL` and `PUBLIC_SITE_URL` default to `https://cult.santi020k.com`.
+Cloudflare Web Analytics stays disabled unless `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID` is set.
+Use [Deploy Web](https://github.com/santi020k/el-culto/actions/workflows/deploy-web.yml)
+on `main` for a manual production run. Changes to documentation alone skip automatic deployment.
 Keep the repository variable `CLOUDFLARE_PAGES_PROJECT_NAME` set to `the-cult`.
 Store `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as secrets of the
 `production` environment. Allow deployments from protected branches only.
