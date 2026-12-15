@@ -1,190 +1,141 @@
+<h1 align="center">
+  <a href="https://cult.santi020k.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
+      <img src="docs/assets/readme/hero-light.svg" alt="El Culto" width="1200">
+    </picture>
+  </a>
+</h1>
+
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
-    <img src="docs/assets/readme/hero-light.svg" alt="El Culto. Fede winks at Lito beside the hand-drawn name." width="1200" height="360">
-  </picture>
+  <strong>Más parches. Más parceros.</strong><br>
+  <em>More plans. More friends.</em>
 </p>
 
-# El Culto
+<p align="center">
+  <a href="https://cult.santi020k.com/"><strong>Español</strong></a> ·
+  <a href="https://cult.santi020k.com/en/"><strong>English</strong></a> ·
+  <a href="https://cult.santi020k.com/#stickers">Stickers</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="packages/brand-kit/README.md">Brand kit</a>
+</p>
 
-A bilingual community website at [cult.santi020k.com](https://cult.santi020k.com).
-The public name is **El Culto** in Spanish and English. The website uses the Cloudflare Pages project
-`the-cult` and the `@the-cult/*` packages.
+**El Culto** is a group of friends in Medellín trying to put a date on “we should catch up.”
+Meet **El Dúo**, our mascots. **Lito, el Diablito**, asks «¿Y si salimos?»
+**Fede, el Devoto**, asks which Saturday works.
 
-## El Culto 2027 · Más parches. Más parceros.
+This Turborepo workspace brings together our [bilingual Astro site](apps/web/README.md)
+and the [artwork](packages/brand-kit/README.md) we use in our group chats.
 
-**More plans. More friends.** El Culto helps friends in Medellín spend more time together.
-**Lito, el Diablito**, asks “Want to go out?” **Fede, el Devoto**, still has faith
-we’ll actually make it happen this time. Together they’re **El Dúo**.
-Their [eight poses](docs/assets/brand/identity.png)
-appear across the site, group avatars, downloadable stickers, [animation](docs/assets/brand/el-culto.gif)
-and [bilingual launch artwork](packages/brand-kit/launch/2027).
+## Find your group
 
-The [hand-drawn name](packages/brand-kit/logo/logo.svg) is the primary logo.
-The [C and red spark](packages/brand-kit/logo/mark.svg) identify El Culto in the
-homepage header, browser tabs and the [community profile](packages/brand-kit/avatars/the-cult-community.png).
+Pick a line to open that group’s page in Spanish or English.
 
-Read the [brand guide](docs/brand-guidelines.md) for voice and visual direction.
-The [community communications guide](docs/community-communications.md) collects
-WhatsApp examples, illustration ideas and plans for a possible Instagram album.
-We write code and project documentation in English. Community messages start
-in Colombian Spanish, with English versions for bilingual audiences.
+|                                                          Group                                                          | Español                                                         | English                                                                |
+| :---------------------------------------------------------------------------------------------------------------------: | --------------------------------------------------------------- | ---------------------------------------------------------------------- |
+|        <img src="packages/brand-kit/avatars/the-cult-tech.png" width="48" alt="Fede at his laptop"><br>**Tech**         | [¿Me probás esta app?](https://cult.santi020k.com/tech/)        | [Try my app for a sec?](https://cult.santi020k.com/en/tech/)           |
+|  <img src="packages/brand-kit/avatars/the-cult-videojuegos.png" width="48" alt="Lito with a controller"><br>**Gaming**  | [Nos falta uno. ¿Entrás?](https://cult.santi020k.com/gaming/)   | [One spot left. You in?](https://cult.santi020k.com/en/gaming/)        |
+| <img src="packages/brand-kit/avatars/the-cult-poker.png" width="48" alt="Lito showing three cards"><br>**Poker Night**  | [Esa cara te delata.](https://cult.santi020k.com/poker-night/)  | [That grin gave you away.](https://cult.santi020k.com/en/poker-night/) |
+|     <img src="packages/brand-kit/avatars/the-cult-general.png" width="48" alt="Fede saving a seat"><br>**General**      | [¿Quién dijo empanadas?](https://cult.santi020k.com/general/)   | [Did someone say empanadas?](https://cult.santi020k.com/en/general/)   |
+| <img src="packages/brand-kit/avatars/the-cult-rodadas-grupo.png" width="48" alt="Fede in a convertible"><br>**Rodadas** | [¿A qué pueblo nos vamos?](https://cult.santi020k.com/rodadas/) | [Which town is next?](https://cult.santi020k.com/en/rodadas/)          |
+|       <img src="packages/brand-kit/avatars/the-cult-admin.png" width="48" alt="Fede and Lito"><br>**El Consejo**        | [¿Quién cuida la casa?](https://cult.santi020k.com/consejo/)    | [Who keeps things running?](https://cult.santi020k.com/en/consejo/)    |
 
-The [2027 rollout](docs/launch-2027.md) covers the campaign, the proposed reveal,
-copy for the community and the first-quarter review. The [release checklist](docs/maintenance.md#el-culto-30-release)
-covers the website handoff.
+New here? [Here’s how introductions work](https://cult.santi020k.com/en/#llegar).
+Invitations stay private. El Consejo’s page explains what the admins do.
 
-The [WhatsApp group guide](packages/brand-kit/groups.md) pairs each avatar with a name,
-a description and a welcome message in Spanish and English. It includes the community,
-Anuncios, the six permanent groups and a reusable event chat template.
-El Consejo has a public introduction only.
+### Three ideas for 2027
 
-| Group       | Spanish         | English            |
-| ----------- | --------------- | ------------------ |
-| Tech        | `/tech/`        | `/en/tech/`        |
-| Gaming      | `/gaming/`      | `/en/gaming/`      |
-| Poker Night | `/poker-night/` | `/en/poker-night/` |
-| Rodadas     | `/rodadas/`     | `/en/rodadas/`     |
-| General     | `/general/`     | `/en/general/`     |
-| El Consejo  | `/consejo/`     | `/en/consejo/`     |
+Save a chair for a friend of a friend over coffee, show a five-minute demo, or pair
+a first-time player with a regular. The [Spanish](https://cult.santi020k.com/eventos/)
+and [English](https://cult.santi020k.com/en/events/) pages have a message you can copy
+for each idea. You decide when to send it. The site saves no drafts and sends nothing.
 
-The homepages are `/` and `/en/`. Visitors can save a mascot sticker from
-`#stickers` and find out how introductions work at `#llegar`. Announcements
-is the broadcast channel for confirmed plans. El Consejo is the only private
-permanent group. Its page describes the admins’ role without exposing names,
-private discussions or membership access.
+These are proposals. We share confirmed dates in **Anuncios** and keep
+[eleven earlier ideas](https://cult.santi020k.com/en/events/#archivo) in the archive.
 
-`/eventos/` and `/en/events/` present three proposals for 2027. An organizer can
-copy a suggested message or select the text manually. The site sends nothing
-and stores no drafts. The expandable archive at `#archivo` holds the eleven
-earlier ideas separately from the new proposals. None of these entries,
-the Tech roadmap or the Rodadas page announces a confirmed date.
+### Take El Dúo with you
 
-## Stack and development
+<p align="center">
+  <img src="packages/brand-kit/stickers/cafe.webp" width="72" alt="Fede brings coffee">
+  <img src="packages/brand-kit/stickers/gaming.webp" width="72" alt="Lito plays a game">
+  <img src="packages/brand-kit/stickers/tech.webp" width="72" alt="Fede works on a laptop">
+  <img src="packages/brand-kit/stickers/poker.webp" width="72" alt="Lito holds up three cards">
+</p>
 
-- pnpm `12.29.0`, Node.js `22.23.4` or newer, Turborepo.
-- Astro static website in `apps/web`.
-- Lumen Astro `6.1.0` provides navigation, cards, badges, icons, buttons, disclosures, breadcrumbs and tabs.
-- `@santi020k/og` for route-specific social cards and metadata auditing.
-- Pawl with Biome, CSpell, Astro Doctor, CommitPrompt, Quality, Vitest and Playwright.
-- Source artwork in `packages/brand-kit`; generated delivery assets in `apps/web/public/brand`.
+[Browse all 44 stickers](https://cult.santi020k.com/en/#stickers) or download a pack for
+WhatsApp. Choose from **El Dúo**, **El Consejo** and **Memes del parche**.
+You can also [see all eight poses](docs/assets/brand/identity.png) or
+[watch Fede and Lito in motion](docs/assets/brand/el-culto.gif).
+
+## Quick start
+
+Use **Node.js 22.23.4+** and **pnpm 12.29.0**. Run these commands from the repository root.
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-The local website uses `http://127.0.0.1:4321/`. No credentials are required for development.
-Each browser test run starts its own production preview on an available local port.
+Open [Spanish](http://127.0.0.1:4321/) or [English](http://127.0.0.1:4321/en/) locally.
+Development needs no credentials. See [.env.example](.env.example) for optional settings.
+
+### Where to make changes
+
+| Task                                            | Start here                                                                                                                                 |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Edit both languages, groups, events or metadata | [Content catalog](apps/web/src/content.ts)                                                                                                 |
+| Work on Astro pages with Lumen components       | [Routes](apps/web/src/pages) · [Components](apps/web/src/components) · [Design tokens](apps/web/src/styles/global.css)                     |
+| Update logos, mascots or stickers               | [Source artwork](packages/brand-kit/artwork.mjs) · [Brand guide](docs/brand-guidelines.md)                                                 |
+| Write a welcome or plan a launch                | [Community voice](docs/community-communications.md) · [WhatsApp guide](packages/brand-kit/groups.md) · [2027 rollout](docs/launch-2027.md) |
+
+Write community messages in Colombian Spanish first, then adapt them for English.
+Keep **El Culto** in both languages. Check language switching, keyboard navigation,
+visible focus and reduced motion on both versions of a page.
+
+After editing the artwork, run `pnpm run generate:brand` to rebuild the kit, web assets
+and social cards. The generator owns `apps/web/public/brand`. Keep the cards and their
+manifest together. See [asset generation](docs/maintenance.md#asset-generation) for targeted commands.
+
+### Check your work
+
+Install [Quality and the Git hooks](docs/maintenance.md#quality-and-git-hooks) once per clone.
+Install the browsers before running the full checks.
 
 ```bash
-pnpm lint
-pnpm check
-pnpm test
-pnpm doctor
-pnpm verify
-pnpm quality
-pnpm lighthouse
+pnpm --filter @the-cult/web run test:e2e:install
+pnpm run quality
 ```
 
-`pnpm verify` runs the dependency audit at every severity, spellcheck, unused-code checks, Astro Doctor, lint, types, build,
-metadata auditing, unit tests, and Chromium/mobile WebKit tests.
+| For a focused check          | Run from the root                                        |
+| ---------------------------- | -------------------------------------------------------- |
+| Formatting and lint          | `pnpm run lint` or `pnpm run format` to apply safe fixes |
+| Spanish and English spelling | `pnpm run spellcheck`                                    |
+| Types and Astro diagnostics  | `pnpm run check` and `pnpm run doctor`                   |
+| Unit and browser tests       | `pnpm run test`                                          |
+| Performance after a build    | `pnpm run lighthouse`                                    |
 
-`pnpm quality` runs that same complete gate through the native Quality CLI. CI, release,
-and deployment verification use the pinned Quality action and CLI v2.1.0. See [maintenance](docs/maintenance.md) for native
-installation, Git hooks, dependency compatibility decisions, and editor tooling.
+Quality runs [full verification](docs/maintenance.md#validation-scope) before a push.
+That includes the dependency audit, build, social metadata, Chromium and mobile WebKit
+tests, and a privacy scan of the source and built site.
 
-For local changes, `pnpm run format` applies Pawl’s safe fixes and Biome formatting
-to code, Markdown and YAML. Use `pnpm run lint` to check them without writing files.
-Use `pnpm run spellcheck` to check Spanish and English. Install the three Quality
-hooks once per clone with `pnpm run hooks:install`, then confirm them with
-`pnpm run hooks:status`. Once you have staged your changes, `pnpm run commit`
-opens CommitPrompt. The [maintenance guide](docs/maintenance.md#quality-and-git-hooks)
-covers existing hooks and shared worktrees.
+## Production
 
-After building, `pnpm lighthouse` uses the official Lighthouse runner and an isolated local
-preview. It audits five routes three times each with the desktop preset, preserving the previous
-Lighthouse CI budgets and optimistic aggregation. Thresholds live in
-`apps/web/scripts/lighthouse-budgets.ts`. A missing measurement or failed navigation fails the gate.
-HTML/JSON reports and assertion results are written to the ignored `apps/web/.lighthouseci/`
-directory; reports are not uploaded to a public service. Chrome must be installed locally or
-provided through `CHROME_PATH`; GitHub's standard Ubuntu runner includes Chrome.
+[![CI](https://github.com/santi020k/el-culto/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/santi020k/el-culto/actions/workflows/ci.yml)
+[![Deploy Web](https://github.com/santi020k/el-culto/actions/workflows/deploy-web.yml/badge.svg?branch=main)](https://github.com/santi020k/el-culto/actions/workflows/deploy-web.yml)
 
-## Content and assets
+[santi020k/el-culto](https://github.com/santi020k/el-culto) publishes
+[cult.santi020k.com](https://cult.santi020k.com/) through Cloudflare Pages.
+The Pages project still uses `the-cult` and the workspace packages use `@the-cult/*`.
 
-`apps/web/src/content.ts` owns bilingual copy, the permanent groups, 2027 proposals, archived ideas,
-paths, and metadata. The shared components and generated routes consume that catalog.
-The sticky header offers Home, Groups, Events and the pact, with current-page cues and a compact language switch.
-Menus support keyboard navigation, Escape, outside-click dismissal, and native operation without JavaScript.
-Language switching preserves the current page. The site includes canonical URLs,
-matching language alternates, a sitemap, robots, and one social card per public route.
+Website changes on `main` trigger [Deploy Web](.github/workflows/deploy-web.yml).
+To redeploy after a documentation change, run that workflow manually on `main`.
+It verifies the build and publishes the exact files that passed.
+See [deployment checks and retries](docs/maintenance.md#quality-v2-rollout-and-deployment-retries),
+[releases](https://github.com/santi020k/el-culto/releases) and the [changelog](CHANGELOG.md).
 
-```bash
-pnpm run generate:brand
-pnpm --filter @the-cult/web run generate:brand
-pnpm --filter @the-cult/web run generate:og:force
-```
+The public site has no member database. The retired login and dashboard return 404.
+Keep invitations, conversations, member details, financial records and credentials
+out of commits and screenshots. Review the [privacy checks](docs/maintenance.md#privacy-checks)
+before publishing.
 
-After changing [the logo artwork](packages/brand-kit/artwork.mjs), run the root
-`pnpm run generate:brand` to rebuild the vector artwork, stickers, avatars, campaign posts, animation, icons and social cards.
-The web package's `generate:brand` prepares the logos, icons and optimized artwork for local use.
-Development and production builds run this step automatically. Do not hand-edit generated assets.
-Keep the generated OG cards and their manifest together. Optimized web variants are ignored.
-The previous kit lives under [archive/2026](packages/brand-kit/archive/2026) outside the served site.
-Source images, naming, and group lifecycle are documented in [the brand kit](packages/brand-kit/README.md).
-Social metadata consumes the generated manifest's content-versioned image URLs. Changes to
-cards invalidate social caches. Run `pnpm --filter @the-cult/web run check:og` to verify freshness.
-
-## Public source and deployment
-
-[santi020k/el-culto](https://github.com/santi020k/el-culto) is the active repository for the bilingual site and its brand kit.
-The [changelog](CHANGELOG.md) covers earlier versions for context. The retired
-login and dashboard routes return 404. The site has no member database.
-
-Use `.env.example` for local configuration. `SITE_URL` and `PUBLIC_SITE_URL`
-default to `https://cult.santi020k.com`. Cloudflare Web Analytics remains
-disabled unless `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID` is set.
-
-Merge reviewed changes into `main`. The [release workflow](.github/workflows/release.yml)
-publishes version tags. The [deployment workflow](.github/workflows/deploy-web.yml)
-verifies website changes and deploys the tested files to the existing Cloudflare Pages
-project `the-cult`. The [maintenance guide](docs/maintenance.md) covers environment
-settings, deployment checks and retries.
-
-## Privacy and license
-
-Keep private invitations, member information, conversations, financial records, tokens,
-and environment files out of the repository and screenshots, regardless of GitHub visibility.
-
-`pnpm --filter @the-cult/web run check:privacy` scans tracked/unignored source files and the built
-site for WhatsApp invite and contact links, including common URL, HTML, and JSON encodings.
-It runs after every build and reports file paths without printing links or tokens. Run a build
-first when checking manually. This guard supplements review; it does not inspect image pixels,
-QR codes, Git history, hosted logs, or shared artifacts. Audit those separately before publication.
-
-A private repository does not protect an invitation embedded in a public website bundle.
-Keep group invitations in the community channels and ask an admin to reset a link if it was exposed.
-
-This project is source-available, not open source. See [LICENSE](LICENSE).
-
-## Affected validation
-
-Ordinary pull requests that change only the root README or Markdown files directly
-in `docs/` retain audit, lint, formatting, spelling, unused-code and configuration checks,
-selector regressions and source privacy validation. Source, brand assets, nested
-documentation, configuration, deleted or renamed shared files and unknown paths
-run the complete gate. This single-app repository keeps all application tests for
-code changes. Releases, pushes, manual runs and unavailable history always run full
-validation. `pnpm verify` remains the full command; `pnpm ci:check --full` forces it.
-The privacy guard's `--source-only` mode still scans all tracked and unignored
-source files, but does not require a built output for documentation-only changes.
-
-Restore the complete lane by reverting the selector or running `pnpm verify`; no
-application behavior, data migration or provider configuration changes are required.
-
-A local documentation benchmark on Node 22 compared separate fresh fixtures with
-remote caching disabled: cold checks fell from 115.99 s to 43.79 s (62.2%);
-two warm pairs had medians of 79.28 s and 26.15 s (67.0%). Both complete and
-selected commands passed. Installation was excluded; the complete command included
-browser tests and the site build. The host was busy and its load declined during
-the run, so these small samples establish scope savings, not a hosted CI speed guarantee.
+This project is [source-available](LICENSE). The license covers code and artwork.
