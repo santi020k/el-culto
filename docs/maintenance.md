@@ -6,7 +6,7 @@ The campaign team can use the [2027 rollout](launch-2027.md) to choose a reveal
 date. The site goes live through the repository's existing deployment workflow.
 Keep the announcement on hold until the production check below succeeds.
 
-1. Keep the work on `release/v3.0.1`. Check `git worktree list`, `git branch -vv`
+1. Keep the work on `release/v3.0.2`. Check `git worktree list`, `git branch -vv`
    and `git status --short` for local work missing from the release. From the repository root, run
    `pnpm install --frozen-lockfile`, `pnpm run generate:brand` and `pnpm run quality`.
    Review the generated kit, social previews and manifest together. The historical
@@ -16,7 +16,7 @@ Keep the announcement on hold until the production check below succeeds.
    keyboard menus, the three packs, the Council add-on, all 44 individual stickers, the proposal
    messages, archive filters and the public introduction to El Consejo. The [brand guide](brand-guidelines.md)
    lists the artwork and voice checks.
-3. Use a reviewed pull request into `main`. Keep `3.0.1` aligned in all three
+3. Use a reviewed pull request into `main`. Keep `3.0.2` aligned in all three
    manifests. Coordinate the merge with the planned reveal because a push to
    `main` starts both the release and production deployment workflows.
 4. Verify the release tag and Pages deployment refer to the same reviewed commit.
@@ -143,7 +143,17 @@ selector and full application checks. Shared, unknown and unavailable comparison
 select the complete graph. Planning does not execute or replace release checks.
 The stable `Quality gate` requires both verification and planning to succeed.
 
+[santi020k/el-culto](https://github.com/santi020k/el-culto) owns releases and deployments.
+Keep the repository variable `CLOUDFLARE_PAGES_PROJECT_NAME` set to `the-cult`.
+Store `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as secrets of the
+`production` environment. Allow deployments from protected branches only.
+Only the publish job uses the environment, and only its Wrangler step receives
+the Cloudflare credentials.
+
 Production qualification builds and tests once, then uploads an immutable artifact.
+The workflow compares website inputs with `main` before the build and again just
+before upload. If the site changed, run the workflow on the latest `main` revision.
+Documentation changes alone do not invalidate a tested build.
 The deployment job consumes its exact artifact ID and verifies source revision,
 workflow run and independently passed digest before using the deployment token.
 Retry the failed deployment job to reuse its successful build; rerunning all jobs

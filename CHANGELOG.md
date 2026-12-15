@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.0.2 — 2026-12-15
+
+- Move releases and verified Cloudflare Pages deployments to
+  [santi020k/el-culto](https://github.com/santi020k/el-culto). Keep the existing
+  public domain and bilingual routes.
+- Check the website inputs against `main` before building and publishing so a
+  delayed deployment cannot overwrite newer work.
+- Include the meme sticker pack and eight additional Council reactions in the
+  release.
+
 ## 3.0.1 — 2026-12-15
 
 - Show Fede typing on a red laptop for Tech and driving a red convertible for

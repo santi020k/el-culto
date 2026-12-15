@@ -137,7 +137,7 @@ cards invalidate social caches. Run `pnpm --filter @the-cult/web run check:og` t
 
 ## Public source and deployment
 
-This repository starts with the current bilingual site and its brand kit.
+[santi020k/el-culto](https://github.com/santi020k/el-culto) is the active repository for the bilingual site and its brand kit.
 The [changelog](CHANGELOG.md) covers earlier versions for context. The retired
 login and dashboard routes return 404. The site has no member database.
 
@@ -145,10 +145,11 @@ Use `.env.example` for local configuration. `SITE_URL` and `PUBLIC_SITE_URL`
 default to `https://cult.santi020k.com`. Cloudflare Web Analytics remains
 disabled unless `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID` is set.
 
-The public source includes the release and Cloudflare Pages workflows. Deploying
-requires separate configuration of `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`,
-and `CLOUDFLARE_PAGES_PROJECT_NAME`. Keep credentials in the deployment environment.
-Publishing the source does not transfer credentials or deploy the site.
+Merge reviewed changes into `main`. The [release workflow](.github/workflows/release.yml)
+publishes version tags. The [deployment workflow](.github/workflows/deploy-web.yml)
+verifies website changes and deploys the tested files to the existing Cloudflare Pages
+project `the-cult`. The [maintenance guide](docs/maintenance.md) covers environment
+settings, deployment checks and retries.
 
 ## Privacy and license
 

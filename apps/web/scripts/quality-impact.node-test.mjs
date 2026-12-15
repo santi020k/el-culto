@@ -102,5 +102,16 @@ test('required gate rejects every unsuccessful selected job', async () => {
 
   assert.ok(/WEBSITE_BUILD_DIGEST: \$\{\{ needs\.build\.outputs\.digest \}\}/u.test(deploy))
 
-  assert.ok(!deploy.split('  deploy:\n')[1].includes('run: pnpm run build'))
+  const [build, publish] = deploy.split('  deploy:\n')
+  assert.ok(!build.includes('environment:') && !build.includes('secrets.'))
+  assert.ok(publish.includes('name: production'))
+  const [beforeUpload, upload] = publish.split('      - name: Deploy to Cloudflare Pages')
+  assert.ok(!beforeUpload.includes('secrets.'))
+  assert.ok(upload.includes('secrets.CLOUDFLARE_ACCOUNT_ID') && upload.includes('secrets.CLOUDFLARE_API_TOKEN'))
+
+  const guard = 'run: bash apps/web/scripts/website-inputs.sh'
+  assert.ok(build.includes(guard) && build.indexOf(guard) < build.indexOf('Verify website before deployment'))
+  assert.ok(publish.indexOf(guard) > publish.indexOf('website-artifact.mjs verify'))
+  assert.ok(publish.indexOf(guard) < publish.indexOf('wrangler pages deploy'))
+  assert.ok(!publish.includes('run: pnpm run build'))
 })
