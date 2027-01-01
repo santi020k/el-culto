@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality/actions/setup-pnpm@0208a18d1c9c6fb01dcde37236b95e6468c95e11 # v5.2.0
         with:
           node-version-file: ".node-version"
 
@@ -31,7 +31,7 @@ jobs:
         run: pnpm --filter @the-cult/web exec playwright install --with-deps chromium webkit
 
       - name: Verify repository
-        uses: santi020k/quality@b456ccc07a80cac227cc314be16c8309557ea8e6 # v2.1.0
+        uses: santi020k/quality@0208a18d1c9c6fb01dcde37236b95e6468c95e11 # v5.2.0
         with:
           version: v2.1.0
           changed-only: "false"
