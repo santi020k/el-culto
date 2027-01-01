@@ -50,16 +50,16 @@
     "*.{md,mdx,json,astro,js,mjs,cjs,ts,mts,cts,jsx,tsx,css,yml,yaml,webmanifest}": "cspell --config cspell.config.yaml --no-progress --gitignore --dot --no-must-find-files"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "@cspell/dict-es-es": "^3.0.9",
+    "@biomejs/biome": "2.6.12",
+    "@cspell/dict-es-es": "^3.0.10",
     "@santi020k/astro-doctor": "^1.7.0",
     "@santi020k/commitprompt": "^1.1.0",
-    "@santi020k/pawl": "1.0.0",
-    "@santi020k/pawl-policy": "1.0.0",
+    "@santi020k/pawl": "1.2.0",
+    "@santi020k/pawl-policy": "1.2.0",
     "cspell": "^10.7.0",
-    "knip": "^6.56.0",
-    "lint-staged": "^17.7.0",
-    "turbo": "^2.11.14",
+    "knip": "^6.59.0",
+    "lint-staged": "^17.7.1",
+    "turbo": "^2.11.18",
     "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@12.29.0",
